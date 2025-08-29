@@ -1,24 +1,100 @@
-# 📦 BFHL REST API
+# BFHL API
 
-This is a **Node.js Express REST API** solution for Bajaj Finserv Hackathon.  
-It classifies input array data into numbers, alphabets, and special characters, while also performing computations like sum and concatenated strings.
+A simple Express.js API for classifying and processing input data.
 
-👉 **Live Demo (Render):** [https://bfhl-api-submission.onrender.com/](https://bfhl-api-submission.onrender.com/)
+## Features
+
+- Accepts input as a JSON array or comma-separated string.
+- Classifies input into odd numbers, even numbers, alphabets, and special characters.
+- Computes the sum of all numbers.
+- Generates a concatenated string from all letters (reversed, alternating caps).
+- Provides both HTML and JSON responses.
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v14 or higher recommended)
+- npm (comes with Node.js)
+
+### Installation
+
+1. Clone or download this repository.
+2. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+### Running the Server
+
+Start the server with:
+
+```sh
+node index.js
+```
+
+The server will run on [http://localhost:3000](http://localhost:3000) by default.
+
+## API Endpoints
+
+### `GET /`
+
+Displays a simple HTML form for testing the API.
+
+### `POST /bfhl`
+
+Accepts input data via the `data` field (JSON or form):
+
+- **JSON Example:**
+  ```json
+  {
+    "data": ["a", "1", "334", "4", "R", "$"]
+  }
+  ```
+- **Form Example:**
+  ```
+  data=a,1,334,4,R,$
+  ```
+
+Returns a response with:
+
+- `is_success`
+- `user_id`
+- `email`
+- `roll_number`
+- `odd_numbers`
+- `even_numbers`
+- `alphabets`
+- `special_characters`
+- `sum`
+- `concat_string`
+
+### `GET /bfhl`
+
+Returns a message describing the API usage.
+
+## Example Response
+
+```json
+{
+  "is_success": true,
+  "user_id": "john_doe_17091999",
+  "email": "john@xyz.com",
+  "roll_number": "ABCD123",
+  "odd_numbers": ["1"],
+  "even_numbers": ["334", "4"],
+  "alphabets": ["A", "R"],
+  "special_characters": ["$"],
+  "sum": "339",
+  "concat_string": "Ra"
+}
+```
+
+## License
+
+ISC
 
 ---
 
-## ✨ Features
-- **POST /bfhl** → Processes input array as per problem requirements  
-- **GET /** → Test form (browser-friendly input form)  
-- **GET /bfhl** → API usage message  
-- Supports both **JSON clients (Postman)** and **browser form submissions**  
-- Deployed on **Render** for easy public access  
-
----
-
-## 🖥️ Run Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/bfhl-api.git
-   cd bfhl-api
+For any questions,contact: snehbhagat12@gmail.com
